@@ -1,0 +1,619 @@
+/* =========================================================
+   Expense & Budget Visualizer — css/style.css
+   Responsive: 320px – 1920px, no horizontal scroll
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   Reset & Box Model
+   --------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------------------------------------------------------
+   CSS Custom Properties
+   --------------------------------------------------------- */
+:root {
+  --color-bg: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-border: #d1d9e0;
+  --color-text-primary: #1a202c;
+  --color-text-secondary: #4a5568;
+  --color-text-muted: #718096;
+  --color-accent: #4a7cf7;
+  --color-accent-hover: #3567e8;
+  --color-danger: #e53e3e;
+  --color-danger-bg: #fff5f5;
+  --color-danger-border: #fc8181;
+  --color-success: #38a169;
+  --color-secondary: #718096;
+  --color-secondary-hover: #4a5568;
+  --color-header-bg: #2d3748;
+  --color-header-text: #ffffff;
+  --color-nav-bg: #edf2f7;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.10);
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+
+  --list-max-height: 400px;
+}
+
+/* ---------------------------------------------------------
+   Base
+   --------------------------------------------------------- */
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  /* Prevent horizontal overflow at any viewport width */
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  min-width: 320px;
+  max-width: 1920px;
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+
+/* ---------------------------------------------------------
+   Error Banner (hidden by default)
+   --------------------------------------------------------- */
+#error-banner {
+  display: none; /* shown by js/app.js via showError() */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background-color: var(--color-danger-bg);
+  border-bottom: 2px solid var(--color-danger-border);
+  color: var(--color-danger);
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: none; /* redundant but explicit */
+}
+
+#error-banner .error-close-btn {
+  float: right;
+  background: none;
+  border: none;
+  color: var(--color-danger);
+  font-size: 1.2rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 var(--spacing-xs);
+}
+
+#error-banner .error-close-btn:hover {
+  opacity: 0.7;
+}
+
+/* ---------------------------------------------------------
+   App Container
+   --------------------------------------------------------- */
+.app-container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+}
+
+/* ---------------------------------------------------------
+   Header
+   --------------------------------------------------------- */
+.app-header {
+  background-color: var(--color-header-bg);
+  color: var(--color-header-text);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg) var(--spacing-xl);
+  margin-bottom: var(--spacing-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  box-shadow: var(--shadow-md);
+}
+
+.app-header h1 {
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.balance-section {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+}
+
+.balance-label {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+#balance-amount {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  font-weight: 800;
+  font-family: var(--font-mono);
+  letter-spacing: -0.01em;
+}
+
+/* ---------------------------------------------------------
+   Navigation
+   --------------------------------------------------------- */
+.app-nav {
+  display: flex;
+  gap: var(--spacing-sm);
+  background-color: var(--color-nav-bg);
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-lg);
+  flex-wrap: wrap;
+}
+
+.app-nav button {
+  flex: 1;
+  min-width: 120px;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.app-nav button:hover {
+  background-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.app-nav button.active,
+.app-nav button[aria-pressed="true"] {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+/* ---------------------------------------------------------
+   Sections (cards)
+   --------------------------------------------------------- */
+.form-section,
+.list-section,
+.chart-section {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-section h2,
+.list-section h2,
+.chart-section h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--spacing-md);
+}
+
+/* ---------------------------------------------------------
+   Forms & Fields
+   --------------------------------------------------------- */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-md);
+}
+
+.field-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.field-group input[type="text"],
+.field-group input[type="number"],
+.field-group select {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: 0.95rem;
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field-group input[type="number"] {
+  font-family: var(--font-mono);
+}
+
+.field-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23718096' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--spacing-md) center;
+  padding-right: calc(var(--spacing-md) * 2 + 12px);
+  cursor: pointer;
+}
+
+.field-group input:focus,
+.field-group select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(74, 124, 247, 0.2);
+}
+
+.field-group input[aria-invalid="true"],
+.field-group select[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+/* Inline field error message */
+.field-error {
+  display: block;
+  min-height: 1.1em; /* reserve space to avoid layout jump */
+  font-size: 0.78rem;
+  color: var(--color-danger);
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------
+   Buttons
+   --------------------------------------------------------- */
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  min-width: 120px;
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary);
+  color: #ffffff;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-secondary-hover);
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* ---------------------------------------------------------
+   Sort Control
+   --------------------------------------------------------- */
+.list-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.list-controls h2 {
+  margin-bottom: 0;
+}
+
+.sort-control {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.sort-control label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+#sort-select {
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-size: 0.85rem;
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23718096' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--spacing-sm) center;
+  padding-right: calc(var(--spacing-sm) * 2 + 12px);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#sort-select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(74, 124, 247, 0.2);
+}
+
+/* ---------------------------------------------------------
+   Transaction List — scroll container
+   --------------------------------------------------------- */
+.list-scroll-container {
+  overflow-y: auto;
+  max-height: var(--list-max-height);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+#transaction-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#transaction-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.9rem;
+}
+
+#transaction-list li:last-child {
+  border-bottom: none;
+}
+
+#transaction-list li:nth-child(even) {
+  background-color: #f9fbfc;
+}
+
+.transaction-name {
+  flex: 1;
+  min-width: 80px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.transaction-amount {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+.transaction-category {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  background-color: var(--color-nav-bg);
+  padding: 2px var(--spacing-sm);
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.delete-btn {
+  background: none;
+  border: 1px solid var(--color-danger-border);
+  color: var(--color-danger);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.delete-btn:hover {
+  background-color: var(--color-danger-bg);
+}
+
+/* Empty state */
+.empty-state {
+  padding: var(--spacing-xl);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* ---------------------------------------------------------
+   Pie Chart
+   --------------------------------------------------------- */
+#pie-chart-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-lg);
+  align-items: flex-start;
+  justify-content: center;
+}
+
+#pie-chart-container svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------------------------------------------------------
+   Monthly Summary (hidden by default)
+   --------------------------------------------------------- */
+#monthly-summary {
+  display: none; /* shown by js/app.js when user navigates to monthly view */
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+#monthly-summary h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--spacing-md);
+}
+
+#monthly-summary table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+#monthly-summary th,
+#monthly-summary td {
+  padding: var(--spacing-sm) var(--spacing-md);
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+#monthly-summary th {
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+#monthly-summary td:last-child {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--color-accent);
+  text-align: right;
+}
+
+/* ---------------------------------------------------------
+   Responsive Adjustments
+   --------------------------------------------------------- */
+
+/* Narrow (≥ 320px) — already covered by base styles above */
+
+/* Tablet (≥ 600px) */
+@media (min-width: 600px) {
+  .app-container {
+    padding: var(--spacing-lg);
+  }
+
+  .form-section,
+  .list-section,
+  .chart-section {
+    padding: var(--spacing-xl);
+  }
+
+  /* Two-column layout for the two forms side by side */
+  .forms-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+  }
+}
+
+/* Desktop (≥ 900px) */
+@media (min-width: 900px) {
+  .app-container {
+    padding: var(--spacing-xl) var(--spacing-lg);
+  }
+}
+
+/* Wide (≥ 1280px) — cap container, center on wide screens */
+@media (min-width: 1280px) {
+  .app-container {
+    max-width: 1100px;
+  }
+}
+
+/* Max width guard — prevents runaway layout beyond 1920px */
+@media (min-width: 1920px) {
+  body {
+    max-width: 1920px;
+  }
+}
+
+/* ---------------------------------------------------------
+   Accessibility / Focus Visible
+   --------------------------------------------------------- */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------
+   Scrollbar styling (cosmetic, non-breaking)
+   --------------------------------------------------------- */
+.list-scroll-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.list-scroll-container::-webkit-scrollbar-track {
+  background: var(--color-nav-bg);
+  border-radius: 3px;
+}
+
+.list-scroll-container::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+.list-scroll-container::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
